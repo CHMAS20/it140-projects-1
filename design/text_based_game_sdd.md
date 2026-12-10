@@ -18,8 +18,7 @@ def show_status(current_room, inventory, rooms):
     print("Inventory:", inventory)
 
     # Check if there is an item in the current room
-    
-if "item" in rooms[current_room] and rooms[current_room]["item"] is not None:
+    if "item" in rooms[current_room] and rooms[current_room]["item"] is not None:
         print("You see a " + rooms[current_room]["item"])
 
     print("---------------------------")
@@ -50,18 +49,18 @@ def main():
         "Garden":         {"East": "Courtyard", "item": "Diamond"},
     }
 
-  current_room = "Main Entrance"
+    current_room = "Main Entrance"
     inventory = []
     total_diamonds = 12
 
-  show_instructions()
+    show_instructions()
 
     # Main gameplay loop
-  while True:
+    while True:
         show_status(current_room, inventory, rooms)
 
         # Check win or loss condition when entering the Dungeon (villain room)
-  if current_room == "Dungeon":
+        if current_room == "Dungeon":
             if len(inventory) == total_diamonds:
                 print("Queen Chi traps the Zombie in a cage and rescues Princess Nya!")
                 print("Congratulations! You have collected all 12 diamonds and defeated the Zombie!")
@@ -72,18 +71,18 @@ def main():
             break
 
         # Prompt player for their next move
-  move = input("Enter your move: ").strip()
-  parts = move.split(" ", 1)
+        move = input("Enter your move: ").strip()
+        parts = move.split(" ", 1)
 
-  if len(parts) < 2:
-     print("Invalid input! Please enter a valid command (e.g., 'go North' or 'get Diamond').\n")
-     continue
+        if len(parts) < 2:
+            print("Invalid input! Please enter a valid command (e.g., 'go North' or 'get Diamond').\n")
+            continue
 
-  command = parts[0].lower()
-  target = parts[1].strip()
+        command = parts[0].lower()
+        target = parts[1].strip()
 
-    # Handle movement commands
-  if command == "go":
+        # Handle movement commands
+        if command == "go":
             direction = target.title()
             if direction in ["North", "South", "East", "West"]:
                 if direction in rooms[current_room]:
@@ -95,7 +94,7 @@ def main():
                 print("Invalid direction! Use North, South, East, or West.\n")
 
         # Handle item collection commands
-  elif command == "get":
+        elif command == "get":
             room_item = rooms[current_room].get("item")
             if room_item is not None and target.lower() == room_item.lower():
                 inventory.append(room_item)
@@ -104,9 +103,9 @@ def main():
             else:
                 print("Can't get " + target + "!\n")
 
-    # Handle any other invalid commands
-  else:
-       print("Invalid input! Use 'go <direction>' or 'get <item>'.\n")
+        # Handle any other invalid commands
+        else:
+            print("Invalid input! Use 'go <direction>' or 'get <item>'.\n")
 
 
 if __name__ == "__main__":
